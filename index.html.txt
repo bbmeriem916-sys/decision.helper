@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Decision Helper</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 5px;
+}
+
+p {
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+.container {
+  background: rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 500px;
+  margin: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: fadeIn 1s ease-in-out;
+}
+
+input {
+  width: 90%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  background: #ff7eb3;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff4f91;
+  transform: scale(1.05);
+}
+
+.result {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+
+.result.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Loader animation */
+.loader {
+  margin-top: 20px;
+  display: none;
+}
+
+.loader span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+}
+
+.loader span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loader span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Smart Decision Helper</h1>
+<p>Stop overthinking. Let us help you decide.</p>
+
+<div class="container">
+  <input type="text" id="option1" placeholder="Enter option 1">
+  <input type="text" id="option2" placeholder="Enter option 2">
+
+  <button onclick="decide()">Help Me Decide</button>
+
+  <div class="loader" id="loader">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function decide() {
+  let op1 = document.getElementById('option1').value;
+  let op2 = document.getElementById('option2').value;
+
+  let resultDiv = document.getElementById('result');
+  let loader = document.getElementById('loader');
+
+  if (!op1 || !op2) {
+    resultDiv.classList.add("show");
+    resultDiv.innerText = "⚠️ Please enter both options!";
+    return;
+  }
+
+  // Show loader
+  loader.style.display = "block";
+  resultDiv.classList.remove("show");
+
+  setTimeout(() => {
+    let score1 = Math.random();
+    let score2 = Math.random();
+
+    let resultText = "";
+
+    if (score1 > score2) {
+      resultText = "✅ The best choice is: " + op1;
+    } else if (score2 > score1) {
+      resultText = "✅ The best choice is: " + op2;
+    } else {
+      resultText = "🤝 Both choices are equal!";
+    }
+
+    loader.style.display = "none";
+    resultDiv.innerText = resultText;
+    resultDiv.classList.add("show");
+
+  }, 1500); // delay for animation
+}
+</script>
+
+</body>
+</html>
